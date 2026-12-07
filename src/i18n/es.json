@@ -1,0 +1,104 @@
+{
+  "meta": {
+    "title": "Aiyori — streaming local y estudio de idiomas",
+    "description": "Aiyori Hub: mira tu propia biblioteca local y estudia idiomas con subtítulos, tarjetas y voz neural, todo en tu computadora."
+  },
+  "nav": {
+    "features": "Funciones",
+    "ecosystem": "Ecosistema",
+    "security": "Seguridad",
+    "docs": "Docs",
+    "github": "GitHub",
+    "theme": "Tema",
+    "language": "Idioma",
+    "menu": "Abrir menú",
+    "home": "Aiyori, inicio"
+  },
+  "themes": {
+    "aiyori": "Aiyori",
+    "dark": "Oscuro",
+    "light": "Claro"
+  },
+  "hero": {
+    "title": "Tu biblioteca local, un idioma nuevo en cada episodio.",
+    "subtitle": "Aiyori Hub reproduce los videos que ya están en tu computadora y convierte cada línea de subtítulo en material de estudio, sin cuenta y sin nube.",
+    "download": "Descargar Aiyori Hub",
+    "downloadMeta": "v1.0.0, Windows (.exe)",
+    "github": "Ver en GitHub"
+  },
+  "showcase": {
+    "label": "Vista previa de Aiyori Hub",
+    "fallbackTitle": "Vista previa próximamente",
+    "fallbackHint": "Aquí va el video de demostración o una captura real de la app.",
+    "altHome": "Pantalla de inicio de Aiyori Hub con destacados y lista de tendencias",
+    "altSettings": "Ajustes de Aiyori Hub con temas y color de acento"
+  },
+  "features": {
+    "title": "Todo para ver y aprender en un mismo lugar",
+    "subtitle": "Cinco funciones de Aiyori Hub, sin nada que la app no tenga.",
+    "cc": {
+      "tab": "Menú CC",
+      "short": "Subtítulos, audio y estudio en un solo menú."
+    },
+    "student": {
+      "tab": "Modo Estudiante",
+      "short": "Tarjetas SRS y shadowing con la tecla R."
+    },
+    "tts": {
+      "tab": "Voz neural",
+      "short": "Primero edge-tts, luego kokoro-onnx sin conexión."
+    },
+    "player": {
+      "tab": "Reproductor externo",
+      "short": "Abre en MPV, VLC o MPC-HC."
+    },
+    "mobile": {
+      "tab": "Móvil y PWA",
+      "short": "PWA por tu red local."
+    }
+  },
+  "ecosystem": {
+    "title": "Un ecosistema, proyectos independientes",
+    "subtitle": "Cada proyecto funciona por sí solo. Usa uno, el otro o ambos.",
+    "hub": {
+      "name": "Aiyori Hub",
+      "kind": "App local y web",
+      "desc": "Biblioteca local, estudio con SRS, voz neural y acceso móvil por LAN."
+    },
+    "ext": {
+      "name": "Aiyori Extensión / Desktop",
+      "kind": "Proyecto aparte",
+      "desc": "Proyecto independiente del mismo ecosistema, con repositorio, versiones y ritmo propios."
+    },
+    "note": "Ambos comparten la marca y la filosofía, no el código ni el instalador."
+  },
+  "security": {
+    "title": "Seguro por defecto, transparente por elección",
+    "subtitle": "Lo que hace el instalador y lo que no hace la app, de forma verificable.",
+    "s1": {
+      "title": "Sin administrador",
+      "body": "Instalador único que escribe en %LocalAppData%, sin pedir privilegios de administrador."
+    },
+    "s2": {
+      "title": "Sin rastreadores",
+      "body": "App neutra, sin rastreadores ni fuentes piratas incluidas."
+    },
+    "s3": {
+      "title": "Verifica la descarga",
+      "body": "Cada versión publica un SHA256SUMS.txt para que compruebes el archivo antes de ejecutarlo."
+    },
+    "s4": {
+      "title": "Licencias abiertas",
+      "body": "Las licencias de terceros acompañan la app y están listadas en el repositorio."
+    }
+  },
+  "footer": {
+    "project": "Proyecto",
+    "repo": "Repositorio",
+    "releases": "Versiones",
+    "checksums": "SHA256SUMS.txt",
+    "docs": "Documentación",
+    "licenses": "Licencias de terceros",
+    "license": "Software de código abierto. Los componentes de terceros mantienen sus propias licencias."
+  }
+}

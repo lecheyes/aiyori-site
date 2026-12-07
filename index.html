@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="aiyori">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0E111B" />
+    <link rel="icon" type="image/png" href="./assets/aiyori-logo.png" />
+    <meta name="description" content="Aiyori Hub" />
+    <title>Aiyori</title>
+    <script>
+      // Aplica tema e idioma antes da primeira pintura (evita flash).
+      (function () {
+        try {
+          var t = localStorage.getItem('aiyori-theme');
+          if (t !== 'aiyori' && t !== 'dark' && t !== 'light') {
+            t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'aiyori';
+          }
+          document.documentElement.setAttribute('data-theme', t);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

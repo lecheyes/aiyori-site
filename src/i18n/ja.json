@@ -1,0 +1,104 @@
+{
+  "meta": {
+    "title": "Aiyori — ローカル再生と語学学習",
+    "description": "Aiyori Hub：自分のローカルライブラリを再生し、字幕・フラッシュカード・ニューラル音声で語学を学べます。すべてあなたのPC上で動きます。"
+  },
+  "nav": {
+    "features": "機能",
+    "ecosystem": "エコシステム",
+    "security": "セキュリティ",
+    "docs": "ドキュメント",
+    "github": "GitHub",
+    "theme": "テーマ",
+    "language": "言語",
+    "menu": "メニューを開く",
+    "home": "Aiyori ホーム"
+  },
+  "themes": {
+    "aiyori": "Aiyori",
+    "dark": "ダーク",
+    "light": "ライト"
+  },
+  "hero": {
+    "title": "手元のライブラリで、一話ごとに新しい言語を。",
+    "subtitle": "Aiyori Hubは、PCにある動画を再生し、字幕の一行一行を学習素材に変えます。アカウントもクラウドも不要です。",
+    "download": "Aiyori Hubをダウンロード",
+    "downloadMeta": "v1.0.0、Windows (.exe)",
+    "github": "GitHubで見る"
+  },
+  "showcase": {
+    "label": "Aiyori Hubのプレビュー",
+    "fallbackTitle": "プレビューは近日公開",
+    "fallbackHint": "ここにデモ動画またはアプリの実際のスクリーンショットが入ります。",
+    "altHome": "注目作品と人気リストを表示した Aiyori Hub のホーム画面",
+    "altSettings": "テーマとアクセントカラーを選べる Aiyori Hub の設定画面"
+  },
+  "features": {
+    "title": "視聴も学習も、ひとつの場所で",
+    "subtitle": "Aiyori Hubに実際にある5つの機能だけを紹介します。",
+    "cc": {
+      "tab": "CCメニュー",
+      "short": "字幕、音声、学習をひとつのメニューに。"
+    },
+    "student": {
+      "tab": "学習モード",
+      "short": "SRSカードとRキーのシャドーイング。"
+    },
+    "tts": {
+      "tab": "ニューラル音声",
+      "short": "edge-ttsを優先、kokoro-onnxでオフライン。"
+    },
+    "player": {
+      "tab": "外部プレーヤー",
+      "short": "MPV、VLC、MPC-HCで再生。"
+    },
+    "mobile": {
+      "tab": "モバイルとPWA",
+      "short": "ローカルネットワークでPWA。"
+    }
+  },
+  "ecosystem": {
+    "title": "ひとつのエコシステム、独立したプロジェクト",
+    "subtitle": "それぞれ単独で動作します。片方だけでも、両方でも使えます。",
+    "hub": {
+      "name": "Aiyori Hub",
+      "kind": "ローカル＆Webアプリ",
+      "desc": "ローカルライブラリ、SRS学習、ニューラル音声、LAN経由のモバイルアクセス。"
+    },
+    "ext": {
+      "name": "Aiyori 拡張機能 / Desktop",
+      "kind": "別プロジェクト",
+      "desc": "同じエコシステムの独立したプロジェクトで、リポジトリ、リリース、開発ペースは別です。"
+    },
+    "note": "両者が共有するのはブランドと理念であり、コードやインストーラーではありません。"
+  },
+  "security": {
+    "title": "初期設定で安全、選択として透明",
+    "subtitle": "インストーラーが行うこと、アプリが行わないことを、確認できる形で示します。",
+    "s1": {
+      "title": "管理者権限は不要",
+      "body": "単一のインストーラーが%LocalAppData%に書き込み、管理者権限を要求しません。"
+    },
+    "s2": {
+      "title": "トラッカーなし",
+      "body": "ニュートラルなアプリで、トラッカーも違法ソースも組み込まれていません。"
+    },
+    "s3": {
+      "title": "ダウンロードを検証",
+      "body": "各リリースにSHA256SUMS.txtを公開。実行前にファイルを確認できます。"
+    },
+    "s4": {
+      "title": "オープンなライセンス",
+      "body": "サードパーティのライセンスはアプリに同梱され、リポジトリにも一覧があります。"
+    }
+  },
+  "footer": {
+    "project": "プロジェクト",
+    "repo": "リポジトリ",
+    "releases": "リリース",
+    "checksums": "SHA256SUMS.txt",
+    "docs": "ドキュメント",
+    "licenses": "サードパーティライセンス",
+    "license": "オープンソースソフトウェア。サードパーティ製コンポーネントはそれぞれのライセンスに従います。"
+  }
+}
