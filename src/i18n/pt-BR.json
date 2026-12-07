@@ -30,8 +30,7 @@
     "label": "Prévia do Aiyori Hub",
     "fallbackTitle": "Prévia em breve",
     "fallbackHint": "Aqui entra o vídeo de demonstração ou uma captura real do app.",
-    "altHome": "Tela inicial do Aiyori Hub com destaques e a lista Em alta agora",
-    "altSettings": "Configurações do Aiyori Hub com temas e cor de destaque"
+    "alt": "Página da obra Sangatsu no Lion dentro do Aiyori Hub"
   },
   "features": {
     "title": "Tudo para assistir e aprender no mesmo lugar",

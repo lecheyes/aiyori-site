@@ -30,8 +30,7 @@
     "label": "Aiyori Hub preview",
     "fallbackTitle": "Preview coming soon",
     "fallbackHint": "The demo video or a real screenshot of the app goes here.",
-    "altHome": "Aiyori Hub home screen with featured titles and a trending list",
-    "altSettings": "Aiyori Hub settings with themes and accent color"
+    "alt": "The March Comes in Like a Lion page inside Aiyori Hub"
   },
   "features": {
     "title": "Everything to watch and learn in one place",

@@ -30,8 +30,7 @@
     "label": "Aiyori Hubのプレビュー",
     "fallbackTitle": "プレビューは近日公開",
     "fallbackHint": "ここにデモ動画またはアプリの実際のスクリーンショットが入ります。",
-    "altHome": "注目作品と人気リストを表示した Aiyori Hub のホーム画面",
-    "altSettings": "テーマとアクセントカラーを選べる Aiyori Hub の設定画面"
+    "alt": "Aiyori Hub 内の「3月のライオン」作品ページ"
   },
   "features": {
     "title": "視聴も学習も、ひとつの場所で",
