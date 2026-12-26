@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="aiyori">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#070708" />
+    <link rel="icon" type="image/png" href="/assets/aiyori-logo.png" />
+    <meta name="description" content="Open-source, local-first desktop hub for anime, movies and series with dual subtitles." />
+    <title>Aiyori Hub — Guide</title>
+    <script>
+      // Aplica tema e idioma antes da primeira pintura (evita flash).
+      (function () {
+        try {
+          var t = localStorage.getItem('aiyori-theme');
+          if (t !== 'aiyori' && t !== 'dark' && t !== 'light') {
+            t = 'aiyori';
+          }
+          document.documentElement.setAttribute('data-theme', t);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/guide/main.tsx"></script>
+  </body>
+</html>

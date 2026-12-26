@@ -34,7 +34,7 @@ function lookup(dict: unknown, path: string): string {
 interface Ctx { lang: Lang; setLang: (l: Lang) => void; t: (key: string) => string }
 const I18nContext = createContext<Ctx | null>(null)
 
-export function I18nProvider({ children }: { children: ReactNode }) {
+export function I18nProvider({ children, meta = 'meta' }: { children: ReactNode; meta?: string }) {
   const [lang, setLangState] = useState<Lang>(detectLang)
   const t = useCallback((key: string) => lookup(dicts[lang], key), [lang])
   const setLang = useCallback((l: Lang) => {
@@ -43,9 +43,9 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   }, [])
   useEffect(() => {
     document.documentElement.lang = lang
-    document.title = lookup(dicts[lang], 'meta.title')
-    document.querySelector('meta[name="description"]')?.setAttribute('content', lookup(dicts[lang], 'meta.description'))
-  }, [lang])
+    document.title = lookup(dicts[lang], `${meta}.title`)
+    document.querySelector('meta[name="description"]')?.setAttribute('content', lookup(dicts[lang], `${meta}.description`))
+  }, [lang, meta])
   const value = useMemo(() => ({ lang, setLang, t }), [lang, setLang, t])
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>
 }

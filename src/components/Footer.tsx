@@ -8,7 +8,7 @@ export function Footer() {
   const { t } = useI18n()
   const { theme, setTheme } = useTheme()
   const links = [
-    [t('footer.docs'), LINKS.docs], [t('footer.changelog'), LINKS.changelog],
+    [t('footer.docs'), asset('guide/')], [t('footer.changelog'), LINKS.changelog],
     [t('footer.security'), LINKS.security], ['GitHub', LINKS.repo], [t('footer.license'), LINKS.license],
   ] as const
   return (
@@ -20,7 +20,7 @@ export function Footer() {
         <nav aria-label={t('footer.project')}>
           <ul className="flex flex-wrap gap-x-5 gap-y-2">
             {links.map(([label, href]) => (
-              <li key={href}><a href={href} target="_blank" rel="noreferrer" className="text-muted transition-colors duration-200 hover:text-text">{label}</a></li>
+              <li key={href}><a href={href} {...(href.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})} className="text-muted transition-colors duration-200 hover:text-text">{label}</a></li>
             ))}
           </ul>
         </nav>

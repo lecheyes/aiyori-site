@@ -1,5 +1,6 @@
 import { Captions, Smartphone, AudioLines, MonitorCog, ShieldCheck } from 'lucide-react'
 import { useI18n } from '../i18n'
+import { KanaSea } from './KanaSea'
 
 // Specs são nomes técnicos (iguais nos 4 idiomas), por isso ficam no código.
 const CELLS = [
@@ -18,7 +19,8 @@ export function Bento() {
       <p className="lede">{t('bento.subtitle')}</p>
       <ul className="lattice mt-12 md:grid-cols-6">
         {CELLS.map(({ id, Icon, span, specs }) => (
-          <li key={id} className={`flex flex-col p-6 sm:p-8 ${span}`}>
+          <li key={id} className={`relative isolate flex flex-col p-6 sm:p-8 ${span}`}>
+            <KanaSea onHover />
             <Icon size={20} className="text-accent" aria-hidden="true" />
             <h3 className="mt-5 text-lg font-medium">{t(`bento.${id}.title`)}</h3>
             <p className="mt-2 text-sm text-muted">{t(`bento.${id}.body`)}</p>

@@ -1,8 +1,9 @@
-import { Download } from 'lucide-react'
+import { ArrowRight, Download } from 'lucide-react'
 import { useI18n } from '../i18n'
 import { GithubIcon } from './GithubIcon'
 import { LINKS, asset } from '../lib/links'
 import { useReleases } from '../lib/release'
+import { KanaSea } from './KanaSea'
 
 type Os = 'windows' | 'linux' | 'other'
 
@@ -21,7 +22,14 @@ export function Hero() {
   const { hub } = useReleases()
   const href: Record<Os, string> = { windows: hub.windows.url, linux: hub.appimage.url, other: '#download' }
   return (
+    <div className="relative isolate">
+    <KanaSea />
     <section id="top" className="mx-auto max-w-6xl px-4 pb-16 pt-32 text-center sm:px-6 sm:pt-40">
+      <div className="mb-6">
+        <a href={asset('guide/')} className="btn btn-ghost">
+          {t('hero.howto')} <ArrowRight size={16} aria-hidden="true" />
+        </a>
+      </div>
       <a href={hub.page} target="_blank" rel="noreferrer" className="pill">
         <span className="font-mono">{hub.version}</span>
         <span className="h-3 w-px bg-line" aria-hidden="true" />
@@ -46,5 +54,6 @@ export function Hero() {
         </div>
       </figure>
     </section>
+    </div>
   )
 }

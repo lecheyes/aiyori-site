@@ -1,4 +1,4 @@
-import { useRef, type KeyboardEvent } from 'react'
+import { useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { Compass, GraduationCap, Film, Puzzle, Smartphone } from 'lucide-react'
 import { useI18n } from '../i18n'
 import { asset } from '../lib/links'
@@ -15,8 +15,23 @@ const VIEWS: Record<Tab, { Icon: typeof Compass; shots: Shot[] }> = {
 }
 
 export function Showcase({ tab, onTab }: { tab: Tab; onTab: (t: Tab) => void }) {
-  const { t } = useI18n()
+  const { t, lang } = useI18n()
   const refs = useRef<Partial<Record<Tab, HTMLButtonElement | null>>>({})
+  const list = useRef<HTMLDivElement>(null)
+  const [bar, setBar] = useState({ x: 0, y: 0, w: 0 })
+
+  // O indicador acompanha a aba ativa, inclusive quando as abas quebram em várias linhas.
+  useLayoutEffect(() => {
+    const measure = () => {
+      const b = refs.current[tab]
+      if (b) setBar({ x: b.offsetLeft, y: b.offsetTop + b.offsetHeight - 2, w: b.offsetWidth })
+    }
+    measure()
+    const sizes = new ResizeObserver(measure)
+    if (list.current) sizes.observe(list.current)
+    Object.values(refs.current).forEach((b) => b && sizes.observe(b))
+    return () => sizes.disconnect()
+  }, [tab, lang])
 
   const onKey = (e: KeyboardEvent) => {
     const i = TABS.indexOf(tab)
@@ -36,7 +51,7 @@ export function Showcase({ tab, onTab }: { tab: Tab; onTab: (t: Tab) => void }) 
       <h2 className="h2">{t('showcase.title')}</h2>
       <p className="lede">{t('showcase.subtitle')}</p>
 
-      <div role="tablist" aria-label={t('showcase.label')} className="tabs mt-10" onKeyDown={onKey}>
+      <div ref={list} role="tablist" aria-label={t('showcase.label')} className="tabs mt-10" onKeyDown={onKey}>
         {TABS.map((id) => {
           const { Icon } = VIEWS[id]
           const on = id === tab
@@ -46,6 +61,7 @@ export function Showcase({ tab, onTab }: { tab: Tab; onTab: (t: Tab) => void }) 
             </button>
           )
         })}
+        <span aria-hidden="true" className="tab-bar" style={{ width: bar.w, transform: `translate(${bar.x}px, ${bar.y}px)` }} />
       </div>
 
       {/* Todos os painéis ocupam a mesma célula: a troca não desloca o layout. */}

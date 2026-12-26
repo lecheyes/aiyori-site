@@ -28,7 +28,8 @@
       "other": "Ver downloads"
     },
     "allPlatforms": "Linux, Docker, código-fonte e checksums",
-    "alt": "Tela inicial de anime do Aiyori Hub, com destaque em cartaz e fileira de tendências"
+    "alt": "Tela inicial de anime do Aiyori Hub, com destaque em cartaz e fileira de tendências",
+    "howto": "Como usar o Aiyori Hub"
   },
   "showcase": {
     "title": "Um app, cinco telas",
@@ -124,5 +125,108 @@
     "body": "O Aiyori Hub não fornece, hospeda nem distribui conteúdo de mídia. Você é responsável por obter o que assiste por meios legais. O software é uma ferramenta para organizar e consumir conteúdo que você já possui ou tem o direito de acessar. Ao usá-lo, você concorda em cumprir as leis do seu país.",
     "contact": "Para solicitações sobre direitos autorais, fale com o mantenedor:",
     "contactLink": "abrir uma issue no GitHub"
+  },
+  "subtitles": {
+    "label": "Exemplo de legenda dupla: fala em japonês com a tradução embaixo.",
+    "l1": "Hoje o tempo está ótimo",
+    "l2": "Até amanhã",
+    "l3": "Vamos juntos"
+  },
+  "guide": {
+    "meta": {
+      "title": "Como usar o Aiyori Hub",
+      "description": "Instalação, primeiros passos, extensão, controle pelo celular e solução de problemas do Aiyori Hub."
+    },
+    "title": "Primeiros passos",
+    "lede": "Do download ao primeiro episódio, na ordem em que você vai precisar.",
+    "toc": "Nesta página",
+    "install": {
+      "title": "Instalar",
+      "cta": "Ir para os downloads",
+      "intro": "Baixe o arquivo do seu sistema e siga o bloco correspondente.",
+      "win1": "Baixe o instalador .exe e o arquivo SHA256SUMS.txt.",
+      "win2": "No PowerShell, na pasta do download, compare o resultado do comando abaixo com o valor no SHA256SUMS.txt. Se o Windows mostrar um aviso ao abrir, só continue se os valores baterem.",
+      "win3": "Execute o instalador e abra o Aiyori Hub pelo menu Iniciar. Ele também fica na bandeja do sistema.",
+      "linux": "Use o AppImage, que não precisa de instalação, ou o pacote .deb.",
+      "mac": "A versão atual não traz binário para macOS. Rode a partir do código com Python 3.12 e depois abra http://127.0.0.1:18770 no navegador.",
+      "docker": "Para servidor ou NAS. Depois de subir, abra http://IP-DO-SERVIDOR:18770. As pastas ./data e ./media guardam os dados e os vídeos.",
+      "dockerDocs": "Guia completo do Docker"
+    },
+    "first": {
+      "title": "Primeira abertura",
+      "intro": "Na primeira vez, um passo a passo de boas-vindas pergunta o essencial. Ele só abre no computador onde o Hub roda.",
+      "s1": "Modo de uso: pasta local, provedores online ou ambos.",
+      "s2": "Idiomas das legendas e da tradução: o seu idioma, o que você estuda, legenda simples ou dupla e o áudio preferido.",
+      "s3": "Pasta de vídeos (opcional), com o caminho completo, por exemplo D:\\Animes.",
+      "s4": "Acesso pela rede local, caso vá usar o celular. Vale depois de reiniciar o Hub.",
+      "s5": "Visual e extras.",
+      "note": "Tudo pode ser alterado depois em Configurações."
+    },
+    "library": {
+      "title": "Adicionar seus vídeos",
+      "p1": "Depois de adicionar uma pasta, o Hub lê as subpastas e cruza os títulos com AniList ou TMDB para trazer capas e informações.",
+      "p2": "Colocou arquivos novos? Clique em Escanear, no topo do app."
+    },
+    "plugins": {
+      "title": "Plugins (opcional)",
+      "p1": "O Hub vem sem fontes de conteúdo. Se quiser, adicione as suas na tela Plugins:",
+      "i1": "Modelos prontos de indexador (RSS, JSON, Torznab) e de legendas.",
+      "i2": "Instalação por URL ou importando um arquivo .json.",
+      "i3": "Addons no formato Stremio para o modo Cinema.",
+      "note": "Use apenas fontes a que você tem direito de acesso."
+    },
+    "extension": {
+      "title": "Extensão do navegador",
+      "intro": "Necessária para tocar no navegador, controlar o Crunchyroll pelo celular e sincronizar os flashcards. Funciona no Brave, Chrome e Edge.",
+      "cta": "Baixar a extensão",
+      "s1": "Extraia o .zip em uma pasta que você não vá apagar.",
+      "s2": "Abra brave://extensions, chrome://extensions ou edge://extensions.",
+      "s3": "Ative o Modo do desenvolvedor.",
+      "s4": "Clique em Carregar sem compactação e escolha a pasta que contém o manifest.json.",
+      "s5": "Com o Hub aberto, vá no popup da extensão, em Remote Control, e ative a conexão.",
+      "keys": "Atalhos: Alt+S revela a tradução só quando pausado; Alt+N mostra ou esconde a legenda original do player."
+    },
+    "phone": {
+      "title": "Controlar pelo celular",
+      "intro": "O acesso pela rede vem desligado. Celular e computador precisam estar no mesmo Wi-Fi.",
+      "s1": "Ative o acesso pela rede local e reinicie o Hub.",
+      "s2": "No computador, abra Acesso no Celular (Wi-Fi).",
+      "s3": "Aponte a câmera para o QR Code, ou abra o endereço mostrado e digite o PIN de 6 dígitos.",
+      "s4": "Para revogar o acesso, gere um novo QR.",
+      "note": "Não exponha a porta 18770 para a internet."
+    },
+    "extras": {
+      "title": "Recursos opcionais",
+      "ai": "Tradução e explicação com IA",
+      "aiText": "Informe nas Configurações uma chave gratuita sua ou aponte para um modelo local (Ollama ou compatível com OpenAI). A chave fica só na sua pasta de dados. Sem isso, o restante do Hub funciona normalmente.",
+      "anilist": "Conectar o AniList",
+      "anilistText": "Informe seu nome de usuário público para trazer suas listas, sem login. A sincronização automática do progresso é opcional e exige autorizar sua conta.",
+      "downloads": "Downloads",
+      "downloadsText": "Os downloads usam o aria2c. No Windows, há o botão Instalar aria2c no app; nos outros sistemas, instale-o e deixe-o no PATH."
+    },
+    "update": {
+      "title": "Atualizar e fazer backup",
+      "p1": "No app de desktop, um aviso aparece quando há versão nova, e a atualização é feita com um clique.",
+      "p2": "No Docker:",
+      "p3": "Antes de atualizar, exporte um backup em Configurações, Dados e backup. Mantenha a opção sem chaves, a não ser que esteja migrando para outro computador seu."
+    },
+    "trouble": {
+      "title": "Solução de problemas",
+      "open": "O app não abre",
+      "openI1": "Veja se ele já está na bandeja do sistema. Se estiver, use Sair e abra de novo.",
+      "openI2": "Pelo ícone da bandeja, use Abrir pasta de logs para ver o erro.",
+      "openI3": "Confira se outro programa não está usando a porta 18770.",
+      "phone": "O celular não conecta",
+      "phoneI1": "Confirme que os dois estão no mesmo Wi-Fi, fora de rede de visitantes.",
+      "phoneI2": "Reinicie o Hub depois de ativar o acesso pela rede.",
+      "phoneI3": "No firewall, permita a porta 18770 apenas em redes privadas.",
+      "translate": "A tradução não aparece",
+      "translateText": "Verifique o idioma de estudo e o nativo nas Configurações, e se há uma chave de IA ou um modelo local respondendo.",
+      "download": "Os downloads falham",
+      "downloadText": "Confira se o aria2c está instalado. Sem ele, o resto do Hub continua funcionando.",
+      "report": "Não resolveu? Abra uma issue com a versão, o sistema e os passos para repetir. Falhas de segurança devem ser enviadas em particular.",
+      "issues": "Abrir uma issue",
+      "security": "Relatar uma falha de segurança em particular"
+    }
   }
 }

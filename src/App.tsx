@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Navbar } from './components/Navbar'
 import { Hero } from './components/Hero'
+import { DualSubtitle } from './components/DualSubtitle'
 import { Showcase } from './components/Showcase'
 import { Bento } from './components/Bento'
 import { Ecosystem } from './components/Ecosystem'
@@ -30,6 +31,7 @@ export default function App() {
       <Navbar onTab={setTab} />
       <main>
         <Hero />
+        <DualSubtitle />
         <Showcase tab={tab} onTab={setTab} />
         <Bento />
         <Ecosystem />

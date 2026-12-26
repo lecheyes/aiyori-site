@@ -6,4 +6,6 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineConfig(({ mode }) => ({
   base: mode === 'pages' ? '/aiyori-site/' : '/',
   plugins: [react(), tailwindcss()],
+  // Duas páginas estáticas: a landing e o guia (/guide/).
+  build: { rollupOptions: { input: { main: 'index.html', guide: 'guide/index.html' } } },
 }))

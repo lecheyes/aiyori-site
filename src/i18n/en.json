@@ -28,7 +28,8 @@
       "other": "See downloads"
     },
     "allPlatforms": "Linux, Docker, source and checksums",
-    "alt": "Aiyori Hub anime home screen with a featured title and a trending row"
+    "alt": "Aiyori Hub anime home screen with a featured title and a trending row",
+    "howto": "How to use Aiyori Hub"
   },
   "showcase": {
     "title": "One app, five views",
@@ -124,5 +125,108 @@
     "body": "Aiyori Hub does not provide, host or distribute media content. You are responsible for getting what you watch through legal means. The software is a tool to organize and play content you already own or have the right to access. By using it, you agree to follow the laws where you live.",
     "contact": "For copyright-related requests, contact the maintainer:",
     "contactLink": "open an issue on GitHub"
+  },
+  "subtitles": {
+    "label": "Dual subtitle example: a Japanese line with its translation below.",
+    "l1": "Nice weather today, isn’t it?",
+    "l2": "See you tomorrow",
+    "l3": "Let’s go together"
+  },
+  "guide": {
+    "meta": {
+      "title": "How to use Aiyori Hub",
+      "description": "Install, first steps, extension, phone remote and troubleshooting for Aiyori Hub."
+    },
+    "title": "Getting started",
+    "lede": "From download to your first episode, in the order you will need it.",
+    "toc": "On this page",
+    "install": {
+      "title": "Install",
+      "cta": "Go to downloads",
+      "intro": "Download the file for your system and follow the matching block.",
+      "win1": "Download the .exe installer and the SHA256SUMS.txt file.",
+      "win2": "In PowerShell, inside the download folder, compare the output of the command below with the value in SHA256SUMS.txt. If Windows shows a warning when you open it, continue only if the values match.",
+      "win3": "Run the installer and open Aiyori Hub from the Start menu. It also sits in the system tray.",
+      "linux": "Use the AppImage, which needs no installation, or the .deb package.",
+      "mac": "The current version ships no macOS binary. Run it from source with Python 3.12, then open http://127.0.0.1:18770 in your browser.",
+      "docker": "For a server or NAS. Once it is up, open http://SERVER-IP:18770. The ./data and ./media folders hold your data and videos.",
+      "dockerDocs": "Full Docker guide"
+    },
+    "first": {
+      "title": "First launch",
+      "intro": "The first time, a welcome tour asks for the essentials. It only opens on the computer running the Hub.",
+      "s1": "Usage mode: local folder, online providers or both.",
+      "s2": "Subtitle and translation languages: your native one, the one you study, single or dual subtitles and preferred audio.",
+      "s3": "Video folder (optional), using the full path, for example D:\\Animes.",
+      "s4": "Local network access, if you will use your phone. It applies after restarting the Hub.",
+      "s5": "Look and extras.",
+      "note": "Everything can be changed later in Settings."
+    },
+    "library": {
+      "title": "Add your videos",
+      "p1": "Once a folder is added, the Hub reads its subfolders and matches titles with AniList or TMDB to bring covers and details.",
+      "p2": "Added new files? Click Scan at the top of the app."
+    },
+    "plugins": {
+      "title": "Plugins (optional)",
+      "p1": "The Hub ships without content sources. If you want, add your own on the Plugins screen:",
+      "i1": "Ready-made indexer templates (RSS, JSON, Torznab) and subtitle templates.",
+      "i2": "Install from a URL or import a .json file.",
+      "i3": "Stremio-style addons for Cinema mode.",
+      "note": "Use only sources you have the right to access."
+    },
+    "extension": {
+      "title": "Browser extension",
+      "intro": "Needed for browser playback, Crunchyroll control from your phone and flashcard sync. Works on Brave, Chrome and Edge.",
+      "cta": "Download the extension",
+      "s1": "Extract the .zip to a folder you will not delete.",
+      "s2": "Open brave://extensions, chrome://extensions or edge://extensions.",
+      "s3": "Turn on Developer mode.",
+      "s4": "Click Load unpacked and pick the folder that contains manifest.json.",
+      "s5": "With the Hub open, go to Remote Control in the extension popup and enable the connection.",
+      "keys": "Shortcuts: Alt+S reveals the translation only while paused; Alt+N shows or hides the player’s own captions."
+    },
+    "phone": {
+      "title": "Control from your phone",
+      "intro": "Network access is off by default. Phone and computer must be on the same Wi-Fi.",
+      "s1": "Enable local network access and restart the Hub.",
+      "s2": "On the computer, open Phone Access (Wi-Fi).",
+      "s3": "Point the camera at the QR code, or open the address shown and type the 6-digit PIN.",
+      "s4": "To revoke access, regenerate the QR.",
+      "note": "Do not expose port 18770 to the internet."
+    },
+    "extras": {
+      "title": "Optional features",
+      "ai": "AI translation and explanations",
+      "aiText": "In Settings, add your own free-tier key or point to a local model (Ollama or OpenAI-compatible). The key stays in your data folder. Without it, the rest of the Hub works as usual.",
+      "anilist": "Connect AniList",
+      "anilistText": "Enter your public username to bring in your lists, no login needed. Automatic progress sync is optional and requires authorizing your account.",
+      "downloads": "Downloads",
+      "downloadsText": "Downloads use aria2c. On Windows the app has an Install aria2c button; on other systems, install it and keep it in your PATH."
+    },
+    "update": {
+      "title": "Update and back up",
+      "p1": "The desktop app shows a notice when a new version is out, and updates with one click.",
+      "p2": "On Docker:",
+      "p3": "Before updating, export a backup under Settings, Data and backup. Keep the option without keys unless you are moving to another computer of yours."
+    },
+    "trouble": {
+      "title": "Troubleshooting",
+      "open": "The app will not open",
+      "openI1": "Check whether it is already in the system tray. If so, use Quit and open it again.",
+      "openI2": "From the tray icon, use Open logs folder to see the error.",
+      "openI3": "Make sure no other program is using port 18770.",
+      "phone": "The phone will not connect",
+      "phoneI1": "Confirm both are on the same Wi-Fi, not a guest network.",
+      "phoneI2": "Restart the Hub after enabling network access.",
+      "phoneI3": "In your firewall, allow port 18770 on private networks only.",
+      "translate": "No translation shows up",
+      "translateText": "Check your study and native languages in Settings, and that an AI key or a local model is responding.",
+      "download": "Downloads fail",
+      "downloadText": "Check that aria2c is installed. Without it, the rest of the Hub keeps working.",
+      "report": "Still stuck? Open an issue with your version, system and steps to reproduce. Report security flaws privately.",
+      "issues": "Open an issue",
+      "security": "Report a security flaw privately"
+    }
   }
 }
