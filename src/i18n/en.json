@@ -1,18 +1,17 @@
 {
   "meta": {
-    "title": "Aiyori — local streaming and language study",
-    "description": "Aiyori Hub: watch your own local library and study languages with subtitles, flashcards and neural voice, all on your computer."
+    "title": "Aiyori Hub — anime, movies and series with dual subtitles",
+    "description": "Open-source, local-first desktop hub for watching with dual subtitles, studying the language and controlling it all from your phone."
   },
   "nav": {
+    "label": "Main",
+    "home": "Aiyori Hub, home",
     "features": "Features",
-    "ecosystem": "Ecosystem",
-    "security": "Security",
-    "docs": "Docs",
-    "github": "GitHub",
-    "theme": "Theme",
+    "cinema": "Cinema",
+    "remote": "Remote",
+    "download": "Download",
     "language": "Language",
-    "menu": "Open menu",
-    "home": "Aiyori, home"
+    "menu": "Menu"
   },
   "themes": {
     "aiyori": "Aiyori",
@@ -20,84 +19,103 @@
     "light": "Light"
   },
   "hero": {
-    "title": "Your local library, a new language with every episode.",
-    "subtitle": "Aiyori Hub plays the videos already on your computer and turns every subtitle line into study material, with no account and no cloud.",
-    "download": "Download Aiyori Hub",
-    "downloadMeta": "v1.0.0, Windows (.exe)",
-    "github": "View on GitHub"
+    "badge": "Open source · Local-first",
+    "title": "Watch on your own computer. Learn the language as you go.",
+    "subtitle": "Anime, movies and series with dual subtitles, immersion study and a phone remote. No account and no paid APIs.",
+    "cta": {
+      "windows": "Download for Windows",
+      "linux": "Download AppImage",
+      "other": "See downloads"
+    },
+    "allPlatforms": "Linux, Docker, source and checksums",
+    "alt": "Aiyori Hub anime home screen with a featured title and a trending row"
   },
   "showcase": {
-    "label": "Aiyori Hub preview",
-    "fallbackTitle": "Preview coming soon",
-    "fallbackHint": "The demo video or a real screenshot of the app goes here.",
-    "alt": "The March Comes in Like a Lion page inside Aiyori Hub"
+    "title": "One app, five views",
+    "subtitle": "Real Aiyori Hub screenshots, not mockups.",
+    "label": "Aiyori Hub views",
+    "anime": {
+      "tab": "Anime and Discover",
+      "caption": "Discover with AniList filters and a weekly or monthly airing calendar."
+    },
+    "study": {
+      "tab": "Immersion study",
+      "caption": "Each title page gathers episodes and a glossary. In the player: dual subtitles, word lookup in context and a translation that only shows on pause."
+    },
+    "cinema": {
+      "tab": "Cinema mode",
+      "caption": "Movies and series in a separate mode, with TMDB and addons."
+    },
+    "plugins": {
+      "tab": "Unified plugins",
+      "caption": "Declarative anime indexers and Stremio addons managed in one place, with no arbitrary code execution."
+    },
+    "remote": {
+      "tab": "Mobile remote",
+      "caption": "Pair by QR or PIN on your local network, browse the Crunchyroll catalog and control the player."
+    },
+    "alt": {
+      "discover": "Discover view with filters and a cover grid",
+      "calendar": "Weekly release calendar",
+      "title": "Title page with synopsis, episodes and glossary",
+      "cinema": "Cinema mode home with movies and series",
+      "plugins": "Unified plugin manager",
+      "remote": "Phone remote showing the catalog"
+    }
   },
-  "features": {
-    "title": "Everything to watch and learn in one place",
-    "subtitle": "Five Aiyori Hub features, with nothing the app doesn't have.",
-    "cc": {
-      "tab": "CC menu",
-      "short": "Subtitles, audio and study in one menu."
+  "bento": {
+    "title": "What it does under the hood",
+    "subtitle": "Everything runs on your computer, with specs you can check in the source.",
+    "subs": {
+      "title": "Dual subtitles and SRS",
+      "body": "Study language first, support translation second. Words and sentences sync both ways between extension and Hub, and export as decks."
     },
-    "student": {
-      "tab": "Student Mode",
-      "short": "SRS flashcards and shadowing with the R key."
+    "remote": {
+      "title": "LAN mobile remote",
+      "body": "Off by default. Once enabled, pair your phone, stream the browser video and control Crunchyroll episodes, tracks and subtitles."
     },
-    "tts": {
-      "tab": "Neural voice",
-      "short": "edge-tts first, offline kokoro-onnx fallback."
+    "ai": {
+      "title": "Local or free-tier AI and neural TTS",
+      "body": "Use a local model or your own free-tier key to translate and explain. Neural voices read the lines."
     },
-    "player": {
-      "tab": "External player",
-      "short": "Open in MPV, VLC or MPC-HC."
+    "platform": {
+      "title": "Desktop and headless Docker",
+      "body": "A Tauri app with tray and signed updates, or a headless server on your NAS."
     },
-    "mobile": {
-      "tab": "Mobile and PWA",
-      "short": "PWA over your local network."
+    "privacy": {
+      "title": "Privacy first",
+      "body": "Listens on 127.0.0.1 only, with no account and no telemetry. AniList sync is opt-in."
     }
   },
   "ecosystem": {
-    "title": "One ecosystem, independent projects",
-    "subtitle": "Each project works on its own. Use one, the other, or both.",
-    "hub": {
-      "name": "Aiyori Hub",
-      "kind": "Local and web app",
-      "desc": "Local library, SRS study, neural voice and mobile access over LAN."
-    },
-    "ext": {
-      "name": "Aiyori Extension / Desktop",
-      "kind": "Separate project",
-      "desc": "An independent project in the same ecosystem, with its own repository, releases and pace."
-    },
-    "note": "Both share the brand and philosophy, not the code or the installer."
+    "title": "Hub and companion extension",
+    "subtitle": "The extension brings study mode to the browser and talks to the Hub on your machine.",
+    "hub": "Local library, player, SQLite database and the remote served to your phone.",
+    "ext": "Manifest V3 for Brave, Chrome and Edge: bilingual subtitles, flashcards and the Crunchyroll bridge.",
+    "protocol": "Protocol v2"
   },
-  "security": {
-    "title": "Secure by default, transparent by choice",
-    "subtitle": "What the installer does and what the app doesn't, in a way you can verify.",
-    "s1": {
-      "title": "No administrator",
-      "body": "A single installer that writes to %LocalAppData%, without asking for administrator privileges."
+  "download": {
+    "title": "Download and quick start",
+    "subtitle": "Free and MIT licensed.",
+    "windows": "NSIS installer, 64-bit.",
+    "linux": "Portable AppImage or .deb package, amd64.",
+    "macos": "The current release ships no macOS binary. Run it from source.",
+    "source": "Build instructions",
+    "docker": "Headless server or NAS, built locally. Network and volumes in",
+    "copy": {
+      "idle": "Copy",
+      "copied": "Copied",
+      "failed": "Select and copy"
     },
-    "s2": {
-      "title": "No trackers",
-      "body": "A neutral app, with no trackers or pirate sources built in."
-    },
-    "s3": {
-      "title": "Verify the download",
-      "body": "Every release publishes a SHA256SUMS.txt so you can check the file before running it."
-    },
-    "s4": {
-      "title": "Open licenses",
-      "body": "Third-party licenses ship with the app and are listed in the repository."
-    }
+    "verify": "Before running it, verify the file against"
   },
   "footer": {
     "project": "Project",
-    "repo": "Repository",
-    "releases": "Releases",
-    "checksums": "SHA256SUMS.txt",
-    "docs": "Documentation",
-    "licenses": "Third-party licenses",
-    "license": "Open-source software. Third-party components keep their own licenses."
+    "docs": "Docs",
+    "changelog": "Changelog",
+    "security": "Security",
+    "license": "MIT License",
+    "theme": "Theme",
+    "credits": "Independent project, not affiliated with AniList, Crunchyroll or TMDB. Artwork shown in screenshots belongs to its owners."
   }
 }

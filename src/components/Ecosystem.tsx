@@ -1,23 +1,37 @@
+import { ArrowLeftRight, Download } from 'lucide-react'
 import { useI18n } from '../i18n'
+import { GithubIcon } from './GithubIcon'
+import { EXT_VERSION, LINKS, VERSION } from '../lib/links'
 
-const IDS = ['hub', 'ext'] as const
+const CHANNELS = ['/ws/remote', 'WebRTC', 'POST /api/srs/sync']
 
 export function Ecosystem() {
   const { t } = useI18n()
   return (
-    <section id="ecosystem" className="mx-auto max-w-5xl px-4 py-28 sm:px-6">
-      <h2 className="text-2xl font-medium tracking-tight sm:text-3xl">{t('ecosystem.title')}</h2>
-      <p className="mt-3 max-w-xl text-muted">{t('ecosystem.subtitle')}</p>
-      <div className="mt-14 grid border-t border-line md:grid-cols-2">
-        {IDS.map((id) => (
-          <article key={id} className="border-b border-line py-7 md:odd:border-r md:odd:pr-8 md:even:pl-8">
-            <h3 className="font-medium">{t(`ecosystem.${id}.name`)}</h3>
-            <p className="font-mono text-xs text-muted">{t(`ecosystem.${id}.kind`)}</p>
-            <p className="mt-3 text-sm text-muted">{t(`ecosystem.${id}.desc`)}</p>
-          </article>
-        ))}
+    <section id="ecosystem" className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
+      <h2 className="h2">{t('ecosystem.title')}</h2>
+      <p className="lede">{t('ecosystem.subtitle')}</p>
+      <div className="link-diagram mt-12">
+        <article>
+          <h3 className="font-medium">Aiyori Hub <span className="spec ml-2">{VERSION}</span></h3>
+          <p className="mt-2 text-sm text-muted">{t('ecosystem.hub')}</p>
+        </article>
+        <div className="flex flex-col items-center justify-center gap-2 text-center">
+          <span className="text-xs text-accent">{t('ecosystem.protocol')}</span>
+          <ArrowLeftRight size={18} className="text-muted" aria-hidden="true" />
+          <ul className="flex flex-col items-center gap-1.5">
+            {CHANNELS.map((c) => <li key={c} className="spec">{c}</li>)}
+          </ul>
+        </div>
+        <article>
+          <h3 className="font-medium">Aiyori Extension <span className="spec ml-2">{EXT_VERSION}</span></h3>
+          <p className="mt-2 text-sm text-muted">{t('ecosystem.ext')}</p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <a className="btn btn-ghost btn-sm" href={LINKS.extensionZip}><Download size={14} aria-hidden="true" /> .zip</a>
+            <a className="btn btn-ghost btn-sm" href={LINKS.extension} target="_blank" rel="noreferrer"><GithubIcon size={14} /> lecheyes/aiyori-extension</a>
+          </div>
+        </article>
       </div>
-      <p className="mt-5 text-sm text-muted">{t('ecosystem.note')}</p>
     </section>
   )
 }

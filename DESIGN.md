@@ -34,15 +34,17 @@ Forma e movimento: `--radius 12px`, `--r-sm 8px`, `--shadow 0 14px 40px rgba(4,9
 ## Temas (`<html data-theme="...">`)
 | Token | `aiyori` (padrão, real) | `dark` (Seanime, derivado) | `light` (derivado) |
 |---|---|---|---|
-| --bg | #0E111B | #0B0B0F | #F0F4FA |
-| --paper | #191E2F | #141418 | #FFFFFF |
-| --glass | rgba(38,43,64,.84) | rgba(24,24,30,.80) | rgba(255,255,255,.80) |
-| --glass-border | rgba(83,121,174,.28) | rgba(255,255,255,.08) | rgba(6,69,127,.18) |
-| --text | #F0F4FA | #EDEDF2 | #111523 |
-| --muted | #8B9BB4 | #8A8A96 | #5B6B85 |
-| --accent | #A8C4EC | #A8C4EC | #06457F |
+| --bg | #070708 | #0B0B0F | #F0F4FA |
+| --paper | #0B0B0D | #141418 | #FFFFFF |
+| --glass | rgba(11,11,13,.72) | rgba(24,24,30,.80) | rgba(255,255,255,.80) |
+| --glass-border | rgba(255,255,255,.09) | rgba(255,255,255,.08) | rgba(6,69,127,.18) |
+| --text | #EDEEF3 | #EDEDF2 | #111523 |
+| --muted | #8F91A0 | #8A8A96 | #5B6B85 |
+| --accent | #9DAEF2 | #A8C4EC | #06457F |
 
-`color-scheme`: dark em `aiyori`/`dark`, light em `light`. Persistir escolha em `localStorage`; respeitar `prefers-color-scheme` só no primeiro acesso.
+`color-scheme`: dark em `aiyori`/`dark`, light em `light`. Persistir escolha em `localStorage`; o primeiro acesso é sempre `aiyori` (site dark-first).
+
+**Landing (26/12/2026):** o tema `aiyori` do site usa fundo preto profundo com acento safira/violeta (`--glow #5B62D6` só no brilho radial). A paleta base acima segue sendo a referência do app.
 
 ## Ícones
 - Somente SVG monocromático (`currentColor`, stroke 1.5-2px, ex.: Lucide). **Zero emojis na UI**, inclusive em botões, listas e títulos.

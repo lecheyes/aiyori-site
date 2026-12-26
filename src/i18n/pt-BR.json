@@ -1,18 +1,17 @@
 {
   "meta": {
-    "title": "Aiyori — streaming local e estudo de idiomas",
-    "description": "Aiyori Hub: assista no seu próprio acervo local e estude idiomas com legendas, flashcards e voz neural, tudo no seu computador."
+    "title": "Aiyori Hub — anime, filmes e séries com legendas duplas",
+    "description": "Hub desktop open source e local para assistir com legendas duplas, estudar o idioma e controlar tudo pelo celular."
   },
   "nav": {
+    "label": "Principal",
+    "home": "Aiyori Hub, início",
     "features": "Recursos",
-    "ecosystem": "Ecossistema",
-    "security": "Segurança",
-    "docs": "Docs",
-    "github": "GitHub",
-    "theme": "Tema",
+    "cinema": "Cinema",
+    "remote": "Remoto",
+    "download": "Baixar",
     "language": "Idioma",
-    "menu": "Abrir menu",
-    "home": "Aiyori, início"
+    "menu": "Menu"
   },
   "themes": {
     "aiyori": "Aiyori",
@@ -20,84 +19,103 @@
     "light": "Claro"
   },
   "hero": {
-    "title": "Seu acervo local, um idioma novo a cada episódio.",
-    "subtitle": "O Aiyori Hub toca os vídeos que já estão no seu computador e transforma cada legenda em material de estudo, sem conta e sem nuvem.",
-    "download": "Baixar Aiyori Hub",
-    "downloadMeta": "v1.0.0, Windows (.exe)",
-    "github": "Ver no GitHub"
+    "badge": "Open source · Local-first",
+    "title": "Assista no seu computador. Aprenda o idioma junto.",
+    "subtitle": "Anime, filmes e séries com legendas duplas, estudo por imersão e controle remoto pelo celular. Sem conta e sem APIs pagas.",
+    "cta": {
+      "windows": "Baixar para Windows",
+      "linux": "Baixar AppImage",
+      "other": "Ver downloads"
+    },
+    "allPlatforms": "Linux, Docker, código-fonte e checksums",
+    "alt": "Tela inicial de anime do Aiyori Hub, com destaque em cartaz e fileira de tendências"
   },
   "showcase": {
-    "label": "Prévia do Aiyori Hub",
-    "fallbackTitle": "Prévia em breve",
-    "fallbackHint": "Aqui entra o vídeo de demonstração ou uma captura real do app.",
-    "alt": "Página da obra Sangatsu no Lion dentro do Aiyori Hub"
+    "title": "Um app, cinco telas",
+    "subtitle": "Capturas reais do Aiyori Hub, sem montagem.",
+    "label": "Telas do Aiyori Hub",
+    "anime": {
+      "tab": "Anime e Discover",
+      "caption": "Discover com filtros do AniList e calendário semanal ou mensal de exibição."
+    },
+    "study": {
+      "tab": "Estudo por imersão",
+      "caption": "A página de cada obra reúne episódios e glossário. No player: legendas duplas, consulta de palavras no contexto e tradução que só aparece na pausa."
+    },
+    "cinema": {
+      "tab": "Modo Cinema",
+      "caption": "Filmes e séries em um modo isolado, com TMDB e addons."
+    },
+    "plugins": {
+      "tab": "Plugins",
+      "caption": "Indexadores de anime e addons Stremio declarativos, gerenciados em um só lugar, sem execução de código arbitrário."
+    },
+    "remote": {
+      "tab": "Remoto no celular",
+      "caption": "Pareie por QR ou PIN na rede local e navegue pelo catálogo Crunchyroll, com o player sob controle."
+    },
+    "alt": {
+      "discover": "Tela Discover com filtros e grade de capas",
+      "calendar": "Calendário de lançamentos da semana",
+      "title": "Página de uma obra com sinopse, episódios e glossário",
+      "cinema": "Tela inicial do modo Cinema com filmes e séries",
+      "plugins": "Gerenciador unificado de plugins",
+      "remote": "Controle remoto no celular mostrando o catálogo"
+    }
   },
-  "features": {
-    "title": "Tudo para assistir e aprender no mesmo lugar",
-    "subtitle": "Cinco recursos do Aiyori Hub, sem acessórios que o app não tem.",
-    "cc": {
-      "tab": "Menu CC",
-      "short": "Legendas, áudio e estudo em um único menu."
+  "bento": {
+    "title": "O que roda por baixo",
+    "subtitle": "Tudo no seu computador, com especificações que você pode conferir no código.",
+    "subs": {
+      "title": "Legendas duplas e SRS",
+      "body": "Idioma estudado em destaque e tradução de apoio. Palavras e frases sincronizam nos dois sentidos entre extensão e Hub, e viram baralho."
     },
-    "student": {
-      "tab": "Modo Estudante",
-      "short": "Flashcards SRS e shadowing com a tecla R."
+    "remote": {
+      "title": "Controle remoto pela LAN",
+      "body": "Desligado por padrão. Depois de ativar, pareie o celular, receba o vídeo do navegador e controle episódios, faixas e legendas do Crunchyroll."
     },
-    "tts": {
-      "tab": "Voz neural",
-      "short": "edge-tts primeiro, kokoro-onnx offline."
+    "ai": {
+      "title": "IA local ou gratuita e voz neural",
+      "body": "Use um modelo local ou sua própria chave gratuita para traduzir e explicar. A voz neural lê as frases."
     },
-    "player": {
-      "tab": "Player externo",
-      "short": "Abra no MPV, VLC ou MPC-HC."
+    "platform": {
+      "title": "Desktop e Docker headless",
+      "body": "App Tauri com bandeja e atualização assinada, ou servidor sem interface no seu NAS."
     },
-    "mobile": {
-      "tab": "Mobile e PWA",
-      "short": "PWA pela sua rede local."
+    "privacy": {
+      "title": "Privacidade por padrão",
+      "body": "Escuta só em 127.0.0.1, sem conta e sem telemetria. Sincronização com o AniList é opcional."
     }
   },
   "ecosystem": {
-    "title": "Um ecossistema, projetos independentes",
-    "subtitle": "Cada projeto funciona sozinho. Use um, outro ou os dois.",
-    "hub": {
-      "name": "Aiyori Hub",
-      "kind": "App local e web",
-      "desc": "Biblioteca local, estudo com SRS, voz neural e acesso mobile pela LAN."
-    },
-    "ext": {
-      "name": "Aiyori Extensão / Desktop",
-      "kind": "Projeto separado",
-      "desc": "Projeto independente do mesmo ecossistema, com repositório, versões e ritmo próprios."
-    },
-    "note": "Os dois compartilham a marca e a filosofia, não o código nem o instalador."
+    "title": "Hub e extensão",
+    "subtitle": "A extensão leva o estudo ao navegador e conversa com o Hub na sua máquina.",
+    "hub": "Biblioteca local, player, banco SQLite e o controle remoto servido para o celular.",
+    "ext": "Manifest V3 para Brave, Chrome e Edge: legendas bilíngues, flashcards e a ponte com o Crunchyroll.",
+    "protocol": "Protocolo v2"
   },
-  "security": {
-    "title": "Seguro por padrão, transparente por escolha",
-    "subtitle": "O que o instalador faz e o que o app não faz, de forma verificável.",
-    "s1": {
-      "title": "Sem administrador",
-      "body": "Instalador único que grava em %LocalAppData%, sem pedir privilégios de administrador."
+  "download": {
+    "title": "Baixar e começar",
+    "subtitle": "Gratuito e sob licença MIT.",
+    "windows": "Instalador NSIS para 64 bits.",
+    "linux": "AppImage portátil ou pacote .deb, amd64.",
+    "macos": "A release atual não traz binário para macOS. Rode a partir do código-fonte.",
+    "source": "Instruções de build",
+    "docker": "Servidor headless ou NAS, construído localmente. Rede e volumes em",
+    "copy": {
+      "idle": "Copiar",
+      "copied": "Copiado",
+      "failed": "Selecione e copie"
     },
-    "s2": {
-      "title": "Sem rastreadores",
-      "body": "App neutro, sem trackers nem fontes piratas embutidas."
-    },
-    "s3": {
-      "title": "Verifique o download",
-      "body": "Cada versão publica um SHA256SUMS.txt para você conferir o arquivo antes de executar."
-    },
-    "s4": {
-      "title": "Licenças abertas",
-      "body": "As licenças de terceiros acompanham o app e estão listadas no repositório."
-    }
+    "verify": "Antes de executar, confira o arquivo com"
   },
   "footer": {
     "project": "Projeto",
-    "repo": "Repositório",
-    "releases": "Versões",
-    "checksums": "SHA256SUMS.txt",
     "docs": "Documentação",
-    "licenses": "Licenças de terceiros",
-    "license": "Software de código aberto. Componentes de terceiros mantêm suas próprias licenças."
+    "changelog": "Changelog",
+    "security": "Segurança",
+    "license": "Licença MIT",
+    "theme": "Tema",
+    "credits": "Projeto independente, sem vínculo com AniList, Crunchyroll ou TMDB. Capas e imagens nas capturas pertencem aos respectivos titulares."
   }
 }
