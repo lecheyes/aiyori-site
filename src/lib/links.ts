@@ -1,8 +1,9 @@
 // URLs das releases publicadas (conferidas com `gh release view` em 26/12/2026).
 const REPO = 'https://github.com/lecheyes/Aiyori-Hub'
 const EXT_REPO = 'https://github.com/lecheyes/aiyori-extension'
-export const VERSION = 'v3.1.0'
-export const EXT_VERSION = 'v2.2.0'
+// Reserva: a versão exibida vem da API do GitHub (lib/release.ts).
+const VERSION = 'v3.1.0'
+const EXT_VERSION = 'v2.2.0'
 const REL = `${REPO}/releases/download/${VERSION}`
 
 export const LINKS = {

@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { AppWindow, Terminal, Apple, Container, Download, Copy, Check, ShieldCheck } from 'lucide-react'
 import { useI18n } from '../i18n'
-import { DOCKER_SNIPPET, LINKS, VERSION } from '../lib/links'
+import { DOCKER_SNIPPET, LINKS } from '../lib/links'
+import { useReleases } from '../lib/release'
 
 function CopyButton({ text }: { text: string }) {
   const { t } = useI18n()
@@ -25,6 +26,8 @@ function CopyButton({ text }: { text: string }) {
 
 export function DownloadSection() {
   const { t } = useI18n()
+  const { hub } = useReleases()
+  const size = (mb: number | null) => (mb ? ` (${mb} MB)` : '')
   return (
     <section id="download" className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
       <h2 className="h2">{t('download.title')}</h2>
@@ -35,22 +38,24 @@ export function DownloadSection() {
           <h3 className="flex items-center gap-2 font-medium"><AppWindow size={18} className="text-accent" aria-hidden="true" /> Windows</h3>
           <p className="mt-2 text-sm text-muted">{t('download.windows')}</p>
           <div className="mt-auto pt-6">
-            <a className="btn btn-primary btn-sm" href={LINKS.windows}><Download size={14} aria-hidden="true" /> .exe (74 MB)</a>
+            <a className="btn btn-primary btn-sm" href={hub.windows.url}><Download size={14} aria-hidden="true" /> .exe{size(hub.windows.mb)}</a>
           </div>
         </article>
         <article className="flex flex-col p-6">
           <h3 className="flex items-center gap-2 font-medium"><Terminal size={18} className="text-accent" aria-hidden="true" /> Linux</h3>
           <p className="mt-2 text-sm text-muted">{t('download.linux')}</p>
           <div className="mt-auto flex flex-wrap gap-2 pt-6">
-            <a className="btn btn-primary btn-sm" href={LINKS.appimage}><Download size={14} aria-hidden="true" /> .AppImage (230 MB)</a>
-            <a className="btn btn-ghost btn-sm" href={LINKS.deb}>.deb (168 MB)</a>
+            <a className="btn btn-primary btn-sm" href={hub.appimage.url}><Download size={14} aria-hidden="true" /> .AppImage{size(hub.appimage.mb)}</a>
+            <a className="btn btn-ghost btn-sm" href={hub.deb.url}>.deb{size(hub.deb.mb)}</a>
           </div>
         </article>
         <article className="flex flex-col p-6">
           <h3 className="flex items-center gap-2 font-medium"><Apple size={18} className="text-accent" aria-hidden="true" /> macOS</h3>
-          <p className="mt-2 text-sm text-muted">{t('download.macos')}</p>
+          <p className="mt-2 text-sm text-muted">{t(hub.dmg ? 'download.macosDmg' : 'download.macos')}</p>
           <div className="mt-auto pt-6">
-            <a className="btn btn-ghost btn-sm" href={LINKS.source} target="_blank" rel="noreferrer">{t('download.source')}</a>
+            {hub.dmg
+              ? <a className="btn btn-primary btn-sm" href={hub.dmg.url}><Download size={14} aria-hidden="true" /> .dmg{size(hub.dmg.mb)}</a>
+              : <a className="btn btn-ghost btn-sm" href={LINKS.source} target="_blank" rel="noreferrer">{t('download.source')}</a>}
           </div>
         </article>
         <article className="min-w-0 p-6 md:col-span-3">
@@ -65,7 +70,7 @@ export function DownloadSection() {
 
       <p className="mt-5 flex items-start gap-2 text-sm text-muted">
         <ShieldCheck size={16} className="mt-1 shrink-0 text-accent" aria-hidden="true" />
-        <span>{t('download.verify')} <a className="link" href={LINKS.checksums}>SHA256SUMS.txt</a> · <a className="link" href={LINKS.release} target="_blank" rel="noreferrer">{VERSION}</a></span>
+        <span>{t('download.verify')} <a className="link" href={hub.checksums}>SHA256SUMS.txt</a> · <a className="link" href={hub.page} target="_blank" rel="noreferrer">{hub.version}</a></span>
       </p>
     </section>
   )

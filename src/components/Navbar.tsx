@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Menu, X, Languages } from 'lucide-react'
-import { useI18n, LANGS, LANG_LABEL, type Lang } from '../i18n'
+import { useI18n, LANGS, LANG_LABEL } from '../i18n'
+import { Menu as Dropdown } from './Menu'
 import { GithubIcon } from './GithubIcon'
 import { LINKS, asset } from '../lib/links'
 import { tabFromHash, type Tab } from '../lib/showcase'
@@ -27,12 +28,8 @@ export function Navbar({ onTab }: { onTab: (t: Tab) => void }) {
 
   const controls = (
     <>
-      <label className="relative">
-        <Languages size={13} className="pointer-events-none absolute left-2 top-1/2 -translate-y-1/2 text-muted" aria-hidden="true" />
-        <select className="select" aria-label={t('nav.language')} value={lang} onChange={(e) => setLang(e.target.value as Lang)}>
-          {LANGS.map((x) => <option key={x} value={x}>{LANG_LABEL[x]}</option>)}
-        </select>
-      </label>
+      <Dropdown label={t('nav.language')} icon={<Languages size={18} aria-hidden="true" />} value={lang} onChange={setLang} align={open ? 'left' : 'right'}
+        options={LANGS.map((x) => ({ value: x, label: LANG_LABEL[x], lang: x }))} />
       <a className="btn btn-ghost btn-sm" href={LINKS.repo} target="_blank" rel="noreferrer">
         <GithubIcon size={15} /> GitHub
       </a>
@@ -55,7 +52,7 @@ export function Navbar({ onTab }: { onTab: (t: Tab) => void }) {
         </button>
       </nav>
       {open && (
-        <div className="flex flex-col gap-1 border-t border-line bg-bg px-4 pb-4 pt-2 md:hidden">
+        <div className="mobile-menu flex flex-col gap-1 border-t border-line bg-bg px-4 pb-4 pt-2 md:hidden">
           {NAV.map((n) => <a key={n.id} href={n.href} onClick={() => go(n.href)} className="py-2.5 text-text2">{t(`nav.${n.id}`)}</a>)}
           <div className="mt-2 flex items-center gap-2">{controls}</div>
         </div>

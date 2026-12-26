@@ -1,6 +1,7 @@
 import { Palette } from 'lucide-react'
 import { useI18n } from '../i18n'
-import { THEMES, useTheme, type Theme } from '../hooks/useTheme'
+import { THEMES, useTheme } from '../hooks/useTheme'
+import { Menu } from './Menu'
 import { LINKS, asset } from '../lib/links'
 
 export function Footer() {
@@ -23,12 +24,10 @@ export function Footer() {
             ))}
           </ul>
         </nav>
-        <label className="relative w-fit">
-          <Palette size={13} className="pointer-events-none absolute left-2 top-1/2 -translate-y-1/2 text-muted" aria-hidden="true" />
-          <select className="select" aria-label={t('footer.theme')} value={theme} onChange={(e) => setTheme(e.target.value as Theme)}>
-            {THEMES.map((x) => <option key={x} value={x}>{t(`themes.${x}`)}</option>)}
-          </select>
-        </label>
+        <div className="w-fit">
+          <Menu label={t('footer.theme')} icon={<Palette size={18} aria-hidden="true" />} value={theme} onChange={setTheme} up align="auto"
+            options={THEMES.map((x) => ({ value: x, label: t(`themes.${x}`) }))} />
+        </div>
       </div>
       <p className="mx-auto max-w-6xl px-4 pb-10 text-xs text-muted sm:px-6">{t('footer.credits')}</p>
     </footer>

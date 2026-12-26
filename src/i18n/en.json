@@ -107,7 +107,8 @@
       "copied": "Copied",
       "failed": "Select and copy"
     },
-    "verify": "Before running it, verify the file against"
+    "verify": "Before running it, verify the file against",
+    "macosDmg": ".dmg image for macOS."
   },
   "footer": {
     "project": "Project",
@@ -117,5 +118,11 @@
     "license": "MIT License",
     "theme": "Theme",
     "credits": "Independent project, not affiliated with AniList, Crunchyroll or TMDB. Artwork shown in screenshots belongs to its owners."
+  },
+  "disclaimer": {
+    "title": "Disclaimer",
+    "body": "Aiyori Hub does not provide, host or distribute media content. You are responsible for getting what you watch through legal means. The software is a tool to organize and play content you already own or have the right to access. By using it, you agree to follow the laws where you live.",
+    "contact": "For copyright-related requests, contact the maintainer:",
+    "contactLink": "open an issue on GitHub"
   }
 }

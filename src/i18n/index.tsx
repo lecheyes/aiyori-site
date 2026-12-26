@@ -6,7 +6,7 @@ import ja from './ja.json'
 
 export const LANGS = ['pt-BR', 'en', 'es', 'ja'] as const
 export type Lang = (typeof LANGS)[number]
-export const LANG_LABEL: Record<Lang, string> = { 'pt-BR': 'PT', en: 'EN', es: 'ES', ja: 'JA' }
+export const LANG_LABEL: Record<Lang, string> = { 'pt-BR': 'Português (Brasil)', en: 'English', es: 'Español', ja: '日本語' }
 const dicts: Record<Lang, unknown> = { 'pt-BR': ptBR, en, es, ja }
 const KEY = 'aiyori-lang'
 

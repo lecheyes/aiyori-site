@@ -149,21 +149,55 @@ button, a, select { cursor: pointer; }
   border: 1px solid var(--glass-border); border-radius: 4px; padding: .1rem .45rem; white-space: nowrap;
 }
 .anchor { position: absolute; top: 0; }
-.select {
-  height: 32px; padding: 0 .4rem 0 1.75rem; font-size: .75rem; color: var(--text2); background: var(--bg);
-  border: 1px solid var(--glass-border); border-radius: var(--r-sm);
-}
-.select:hover { color: var(--text); border-color: var(--accent); }
 
-/* ---------- Captura principal: perspectiva leve ---------- */
-.hero-stage { perspective: 2200px; }
-.hero-shot, .stage > img {
-  border: 1px solid var(--glass-border); border-radius: var(--radius); overflow: hidden; background: var(--paper);
-}
+/* ---------- Captura principal: brilho que percorre a imagem e a borda (como no seanime.app) ---------- */
+.stage > img { border: 1px solid var(--glass-border); border-radius: var(--radius); overflow: hidden; background: var(--paper); }
 .hero-shot {
-  margin: 0 auto; max-width: 64rem; transform: rotateX(5deg); transform-origin: 50% 0;
+  position: relative; margin-inline: auto; max-width: 64rem; border-radius: var(--radius); background: var(--paper);
   box-shadow: 0 40px 110px -35px color-mix(in srgb, var(--glow) 45%, transparent), 0 30px 70px -30px rgba(0, 0, 0, .8);
 }
+.hero-shot::before {
+  content: ''; position: absolute; inset: 0; z-index: 1; padding: 1px; border-radius: inherit; pointer-events: none;
+  background-image: radial-gradient(transparent, transparent, var(--glow), var(--accent-hover), var(--brand), transparent, transparent);
+  background-size: 300% 300%;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: shine-pulse 14s linear infinite;
+}
+.hero-flare {
+  border-radius: inherit; overflow: hidden;
+  mask-image: linear-gradient(60deg, #000 25%, rgba(0, 0, 0, .4) 50%, #000 75%); mask-size: 400% auto; mask-position: 0 center;
+  animation: mask-flare-loop 12s cubic-bezier(.33, 1, .68, 1) infinite both;
+}
+.hero-img { animation: hero-in 1s var(--ease-io) both; }
+@keyframes shine-pulse { 0%, 100% { background-position: 0 0; } 50% { background-position: 100% 100%; } }
+@keyframes mask-flare-loop { 0% { mask-position: 0 center; } 70%, 100% { mask-position: 100% center; } }
+@keyframes hero-in { from { opacity: 0; scale: .96; filter: blur(8px); } to { opacity: 1; scale: 1; filter: blur(0); } }
+
+/* ---------- Popover (como no captain.udp.re) ---------- */
+.icon-btn {
+  display: grid; place-items: center; width: 34px; height: 34px; border: 0; border-radius: var(--r-sm);
+  background: transparent; color: var(--text2); transition: background-color .1s var(--ease-io), color .1s var(--ease-io);
+}
+.icon-btn:hover, .icon-btn[aria-expanded='true'] { background: var(--subtle); color: var(--text); }
+.popover {
+  position: absolute; z-index: 60; min-width: 240px; padding: .25rem; font-size: .875rem; text-align: left;
+  background: color-mix(in srgb, var(--paper) 72%, transparent); backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border); border-radius: var(--radius); box-shadow: var(--shadow);
+  opacity: 0; scale: .9; visibility: hidden;
+  transition: opacity .1s ease, scale .1s ease, visibility .1s;
+}
+.popover[data-open='true'] { opacity: 1; scale: 1; visibility: visible; transition: opacity .1s ease, scale .1s ease; }
+/* O blur do popover não atravessa o da topbar: fundo mais opaco ali. */
+.topbar .popover { background: color-mix(in srgb, var(--paper) 96%, transparent); }
+.menu-item {
+  display: block; width: 100%; padding: .5rem .75rem; text-align: left; border: 0; border-radius: var(--r-sm);
+  background: transparent; color: var(--text2); transition: background-color .1s var(--ease-io);
+}
+.menu-item:hover, .menu-item:focus-visible { background: var(--subtle); color: var(--text); }
+.menu-item[aria-checked='true'] { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
+.mobile-menu { transform-origin: top; animation: menu-in .1s ease; }
+@keyframes menu-in { from { opacity: 0; transform: scale(.95); } }
 
 /* ---------- Vitrine por abas ---------- */
 .tabs { display: flex; flex-wrap: wrap; gap: .25rem; border-bottom: 1px solid var(--glass-border); }
@@ -213,6 +247,8 @@ button, a, select { cursor: pointer; }
 .btn-sm { min-height: 32px; padding: 0 .7rem; font-size: .8rem; }
 
 @media (prefers-reduced-motion: reduce) {
+  .hero-shot::before, .hero-flare, .hero-img, .mobile-menu { animation: none !important; }
+  .hero-flare { mask-image: none; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }

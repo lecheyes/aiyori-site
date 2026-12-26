@@ -6,6 +6,7 @@ import { Bento } from './components/Bento'
 import { Ecosystem } from './components/Ecosystem'
 import { DownloadSection } from './components/Download'
 import { Footer } from './components/Footer'
+import { Disclaimer } from './components/Disclaimer'
 import { tabFromHash, type Tab } from './lib/showcase'
 
 export default function App() {
@@ -33,6 +34,7 @@ export default function App() {
         <Bento />
         <Ecosystem />
         <DownloadSection />
+        <Disclaimer />
       </main>
       <Footer />
     </div>
